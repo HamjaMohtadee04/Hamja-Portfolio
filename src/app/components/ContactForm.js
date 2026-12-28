@@ -1,59 +1,38 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { useForm, ValidationError } from '@formspree/react';
+import { useForm, ValidationError } from "@formspree/react";
+import { FORMSPREE_ID } from "./formspree";
 
 export default function ContactForm() {
-  // REPLACE "YOUR_FORM_ID" WITH YOUR ACTUAL ID FROM FORMSPREE
-  const [state, handleSubmit] = useForm("https://formspree.io/f/xykkkbdl");
+  const [state, handleSubmit] = useForm(FORMSPREE_ID);
 
   if (state.succeeded) {
-      return (
-        <div className="bg-emerald-900/30 border border-emerald-500/50 text-emerald-400 px-4 py-4 rounded-lg text-center">
-            <strong className="font-bold text-lg">System Message Received.</strong>
-            <p className="mt-1">I will acknowledge your transmission shortly.</p>
-        </div>
-      );
+    return (
+      <p role="status" className="self-start card p-7 text-xl font-semibold">
+        Message sent. I will reply by email.
+      </p>
+    );
   }
 
   return (
-      <form onSubmit={handleSubmit} className="w-full space-y-4">
-      
-      <div>
-        <label htmlFor="email" className="block text-slate-400 text-sm font-bold mb-2 font-mono uppercase tracking-wider">
-          /user/email
-        </label>
-        <input
-          id="email"
-          type="email" 
-          name="email"
-          placeholder="recruiter@company.com"
-          className="w-full bg-slate-950 border border-slate-700 rounded p-3 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition font-mono"
-        />
-        <ValidationError prefix="Email" field="email" errors={state.errors} className="text-red-400 text-xs mt-1" />
-      </div>
-
-      <div>
-        <label htmlFor="message" className="block text-slate-400 text-sm font-bold mb-2 font-mono uppercase tracking-wider">
-          /user/message
-        </label>
-        <textarea
-          id="message"
-          name="message"
-          rows="5"
-          placeholder="Initiating contact regarding QA opportunity..."
-          className="w-full bg-slate-950 border border-slate-700 rounded p-3 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition font-mono"
-        />
-        <ValidationError prefix="Message" field="message" errors={state.errors} className="text-red-400 text-xs mt-1" />
-      </div>
-
-      <button
-        type="submit"
-        disabled={state.submitting}
-        className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded transition shadow-[0_0_20px_rgba(16,185,129,0.2)] hover:shadow-[0_0_30px_rgba(16,185,129,0.4)] uppercase tracking-widest text-sm"
-      >
-        {state.submitting ? 'Transmitting...' : 'Send Transmission'}
+    <form onSubmit={handleSubmit} className="card space-y-5 p-6 sm:p-8">
+      <input type="hidden" name="_subject" value="Portfolio: new message" />
+      <input type="hidden" name="form" value="Contact" />
+      <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+      <label className="block font-semibold">
+        Your email
+        <input className="field font-normal" type="email" name="email" autoComplete="email" required />
+        <ValidationError field="email" prefix="Email" errors={state.errors} className="mt-1 text-sm text-red-300" />
+      </label>
+      <label className="block font-semibold">
+        Message
+        <textarea className="field font-normal" name="message" rows={5} required />
+        <ValidationError field="message" prefix="Message" errors={state.errors} className="mt-1 text-sm text-red-300" />
+      </label>
+      <button type="submit" disabled={state.submitting} className="btn btn-main w-full disabled:opacity-60 sm:w-auto">
+        {state.submitting ? "Sending…" : "Send message"}
       </button>
+      <ValidationError errors={state.errors} className="text-red-300" />
     </form>
   );
 }

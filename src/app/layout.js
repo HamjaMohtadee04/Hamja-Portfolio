@@ -1,14 +1,27 @@
+import { Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 
+const sans = Hanken_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const title = "Hamja Mohtadee | QA Engineer";
+const description =
+  "QA Engineer specialising in AI, fintech and healthcare products. Functional, API, mobile and load testing, with Playwright and Selenium automation.";
+
 export const metadata = {
-  title: "Hamja Mohtadee | QA Engineer",
-  description: "Portfolio of Hamja Mohtadee. Specializing in Manual & Automation Testing for AI, Healthcare, and Fintech.",
+  metadataBase: new URL("https://hamja-portfolio.vercel.app"),
+  title,
+  description,
+  openGraph: { title, description, url: "/", type: "website", images: ["/profile.jpg"] },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className="antialiased">{children}</body>
+    <html lang="en" className={sans.variable}>
+      <body>{children}</body>
     </html>
   );
 }

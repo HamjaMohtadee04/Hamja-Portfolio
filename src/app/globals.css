@@ -2,29 +2,103 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  background-color: #1C1C22; /* agency-dark */
-  color: #E1E1E6; /* agency-text */
-  font-family: 'Inter', sans-serif;
-  overflow-x: hidden;
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    @apply overflow-x-clip bg-ground font-sans text-[#F1F3F7] antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid #ffb800;
+    outline-offset: 3px;
+  }
 }
 
-/* Smooth Scrolling */
-html {
-  scroll-behavior: smooth;
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .section-title {
+    @apply text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl;
+  }
+  .card {
+    @apply rounded-2xl border border-edge bg-panel;
+  }
+  .card-hover {
+    @apply transition duration-300 hover:-translate-y-1 hover:border-[#4A5267] hover:bg-[#191D27];
+  }
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-lg border border-edge bg-raised px-3 py-1.5 text-[15px];
+  }
+  .text-link {
+    @apply font-semibold underline decoration-[#5B6378] decoration-2 underline-offset-4 transition-colors hover:decoration-amber;
+  }
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-6 font-semibold transition-colors;
+  }
+  .btn-main {
+    @apply bg-amber text-ground hover:bg-[#FFCB45];
+  }
+  .btn-quiet {
+    @apply border border-edge bg-panel hover:border-[#5B6378] hover:bg-raised;
+  }
+  .field {
+    @apply mt-1.5 block min-h-[48px] w-full rounded-xl border border-[#687086] bg-ground px-3.5 py-2.5 text-base text-white;
+  }
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+/* Cool light behind the hero */
+.hero-glow {
+  background:
+    radial-gradient(42rem 30rem at 82% 30%, rgb(74 104 190 / 0.34), transparent 70%),
+    radial-gradient(36rem 26rem at 8% 0%, rgb(58 74 128 / 0.26), transparent 70%);
 }
-::-webkit-scrollbar-track {
-  background: #1C1C22;
+
+/* Entrance on load */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
 }
-::-webkit-scrollbar-thumb {
-  background: #333;
-  border-radius: 4px;
+/* A payment moving through each step */
+@keyframes travel {
+  0% { left: 0; opacity: 0; }
+  8%, 92% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #FFB800;
+@keyframes grow {
+  from { transform: scaleY(0.12); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  .travel { animation: travel 4.5s ease-in-out infinite; }
+  .blink { animation: blink 2.4s ease-in-out infinite; }
+
+  /* Scroll effects run only where the browser supports them; otherwise
+     everything is simply visible. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    .grow {
+      transform-origin: bottom;
+      animation: grow linear backwards;
+      animation-timeline: view();
+      animation-range: entry 20% cover 35%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+  .travel { display: none; }
 }

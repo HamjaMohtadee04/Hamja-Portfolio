@@ -1,24 +1,20 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./src/**/*.{js,jsx}"],
   theme: {
     extend: {
       colors: {
-        agency: {
-          dark: '#1C1C22',
-          card: '#25252D',
-          accent: '#FFB800',
-          text: '#E1E1E6',
-          muted: '#8F90A6',
-        }
+        ground: "#0D0F14",
+        panel: "#151820",
+        raised: "#1E222D",
+        edge: "#2A2F3C",
+        soft: "#A9AFBD",
+        amber: "#FFB800",
+        pass: "#4ADE9A",
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-      }
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+      },
     },
   },
   plugins: [],
