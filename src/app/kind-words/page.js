@@ -24,8 +24,8 @@ export default function KindWords() {
               hear what I am like to work with. Honest is better than polite.
             </p>
             <p className="mt-4 max-w-md leading-relaxed text-soft">
-              Your note comes to me first, and I may then show it on my
-              portfolio. Your photo appears only if you say yes. Your email
+              Your note comes to me first, and appears on my portfolio once I
+              approve it. Your photo appears only if you say yes. Your email
               address is never shown.
             </p>
             <p className="mt-6"><Link href="/" className="text-link">Back to my portfolio</Link></p>
