@@ -25,8 +25,8 @@ export default function KindWords() {
             </p>
             <p className="mt-4 max-w-md leading-relaxed text-soft">
               Your note comes to me first, and appears on my portfolio once I
-              approve it. Your photo appears only if you say yes. Your email
-              address is never shown.
+              approve it. Your photo appears only if you say yes. If you
+              leave your email, it is never shown.
             </p>
             <p className="mt-6"><Link href="/" className="text-link">Back to my portfolio</Link></p>
           </div>

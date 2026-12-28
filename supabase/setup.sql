@@ -34,7 +34,7 @@ create table if not exists public.testimonials (
   created_at timestamptz not null default now(),
   status text not null default 'waiting' check (status in ('waiting', 'approved', 'hidden')),
   name text not null check (char_length(btrim(name)) between 1 and 80),
-  email text not null check (char_length(email) between 3 and 254),
+  email text check (char_length(email) between 3 and 254),
   relation text not null check (relation in ('Colleague', 'Manager or team lead', 'Classmate', 'Friend')),
   role text check (char_length(role) <= 80),
   company text check (char_length(company) <= 80),
@@ -43,6 +43,9 @@ create table if not exists public.testimonials (
   photo text check (char_length(photo) <= 90000 and photo ~ '^data:image/jpeg;base64,[A-Za-z0-9+/]+=*$'),
   consent boolean not null check (consent)
 );
+
+-- Email became optional later; this updates a table made before that.
+alter table public.testimonials alter column email drop not null;
 
 -- Stops a flood of spam from filling the database.
 create or replace function private.limit_testimonials() returns trigger

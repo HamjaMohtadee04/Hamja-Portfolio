@@ -14,7 +14,7 @@ function notify(note) {
     body: JSON.stringify({
       _subject: `Portfolio: ${note.name} left a note to approve`,
       name: note.name,
-      email: note.email,
+      ...(note.email && { email: note.email }),
       message: note.message,
       approve: `${window.location.origin}/admin`,
     }),
@@ -50,7 +50,7 @@ export default function TestimonialForm() {
 
     const note = {
       name: text("name"),
-      email: text("email"),
+      email: text("email") || null,
       relation: data.get("relation"),
       role: text("role") || null,
       company: text("company") || null,
@@ -94,8 +94,8 @@ export default function TestimonialForm() {
           <input className="field font-normal" name="name" autoComplete="name" required maxLength={80} />
         </label>
         <label className="font-semibold">
-          Email
-          <input className="field font-normal" type="email" name="email" autoComplete="email" required maxLength={254} />
+          Email (optional)
+          <input className="field font-normal" type="email" name="email" autoComplete="email" maxLength={254} />
         </label>
         <label className="font-semibold">
           How you know me

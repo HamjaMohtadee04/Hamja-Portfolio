@@ -57,7 +57,7 @@ function Note({ note, onStatus, onDelete }) {
     <TestimonialCard note={note}>
       <div className="mt-6 border-t border-edge pt-5">
         <p className="break-words text-soft">
-          {note.email} · {new Date(note.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+          {note.email || "No email given"} · {new Date(note.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
           {confirming ? (
